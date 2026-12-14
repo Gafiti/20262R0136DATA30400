@@ -1,0 +1,12 @@
+# Python 3.12; GPU stages run on an NVIDIA L4 (24 GB), CUDA 13 driver
+torch==2.15.0
+transformers==5.27.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.6.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+PyStemmer==3.2.1
+tqdm==4.70.1
