@@ -3,7 +3,7 @@
 DATA304 Big Data Analysis, final project (Fall 2026), student ID 2026952133.
 
 Given five reviews of one product, the system returns the 10 most likely products from a catalog
-of 50,000 items. Final Kaggle public Recall@10: **TODO (job E)**.
+of 50,000 items. Final Kaggle public Recall@10: **0.834** (0.836 when re-run from a fresh clone with `run_all.sh`).
 
 ## Approach
 
@@ -50,7 +50,7 @@ All random seeds are fixed to 42.
 **1. Environment** (Python 3.12, one GPU with 24 GB, e.g. NVIDIA L4 or A10G):
 
 ```bash
-git clone https://github.com/TODO/20262R0136DATA30400.git && cd 20262R0136DATA30400
+git clone https://github.com/Gafiti/20262R0136DATA30400.git && cd 20262R0136DATA30400
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt        # torch 2.15 wheels for CUDA 13; use the PyTorch index for older drivers
 ```
@@ -64,9 +64,10 @@ pip install -r requirements.txt        # torch 2.15 wheels for CUDA 13; use the 
 ./run_all.sh
 ```
 
-**3b. With the released models** (~2.5 h): download the trained checkpoints from
-**TODO Google Drive link**, unpack them into `models/` (`models/biencoder_e5-base`,
-`models/biencoder_e5-base-r2`, `models/biencoder_e5-large`, `models/memory_e5-base`, `models/reranker`), then:
+**3b. With the released models** (~2.2 h): download `data304_models.tar` (2.8 GB) from
+**TODO Google Drive link** and unpack it in the repository root with `tar -xf data304_models.tar`; this
+creates `models/biencoder_e5-base`, `models/biencoder_e5-base-r2`, `models/biencoder_e5-large`,
+`models/memory_e5-base` and `models/reranker`. Then:
 
 ```bash
 SKIP_TRAINING=1 ./run_all.sh
@@ -91,7 +92,8 @@ Kaggle public Recall@10 and Recall@10 on the simulated dev split (`dev_sim`: 3-r
 | LambdaMART fusion, training products excluded (wrong assumption) | – | 0.404 |
 | LambdaMART fusion with memory | 0.700 | 0.829 |
 | + query competition features | 0.711 | 0.834 |
-| + review-to-review memory encoder (final) | TODO | TODO |
+| + review-to-review memory encoder (final) | 0.710 | 0.834 |
+| final, re-run from a fresh clone (`SKIP_TRAINING=1 ./run_all.sh`) | 0.711 | 0.836 |
 
 ## Hardware and runtime
 

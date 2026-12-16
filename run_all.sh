@@ -3,7 +3,7 @@
 # Reproduce the final Kaggle submission end to end
 # ==========================================================
 #   ./run_all.sh                   full pipeline incl. all model training (~9.5 h on one NVIDIA L4)
-#   SKIP_TRAINING=1 ./run_all.sh   use the released checkpoints in models/ (~2.5 h, see README)
+#   SKIP_TRAINING=1 ./run_all.sh   use the released checkpoints in models/ (~2.2 h, see README)
 #   BASELINES=1 ./run_all.sh       also produce the baseline rows of the results table
 set -euo pipefail
 cd "$(dirname "$0")"
