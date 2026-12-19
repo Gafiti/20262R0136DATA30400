@@ -65,7 +65,7 @@ pip install -r requirements.txt        # torch 2.15 wheels for CUDA 13; use the 
 ```
 
 **3b. With the released models** (~2.2 h): download `data304_models.tar` (2.8 GB) from
-**TODO Google Drive link** and unpack it in the repository root with `tar -xf data304_models.tar`; this
+[Google Drive](https://drive.google.com/file/d/1Ko7H_8cHjDkHKzZRGuvI1YDAuA22P1lI/view?usp=sharing) and unpack it in the repository root with `tar -xf data304_models.tar`; this
 creates `models/biencoder_e5-base`, `models/biencoder_e5-base-r2`, `models/biencoder_e5-large`,
 `models/memory_e5-base` and `models/reranker`. Then:
 
